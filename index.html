@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>6 Bulan Bersama ❤️ Fadlan & Hijriani</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Style -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/photobooth.css" />
+  </head>
+  <body>
+    <!-- ============================================ -->
+    <!-- 1. LOADING SCREEN -->
+    <!-- ============================================ -->
+    <div id="loading-screen">
+      <div class="loader">
+        <div class="heart-pulse">❤️</div>
+        <h2>Fadlan & Hijriani</h2>
+        <p>Memuat kenangan indah...</p>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 2. COUNTDOWN PAGE (Sebelum 17 Juni 2026) -->
+    <!-- ============================================ -->
+    <div id="countdown-page">
+      <div class="countdown-container">
+        <div class="countdown-heart">❤️</div>
+        <h1 class="countdown-title">Menuju Hari Spesial</h1>
+        <p class="countdown-subtitle">Fadlan & Hijriani</p>
+
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-days">00</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-hours">00</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-minutes">00</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-seconds">00</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+
+        <div class="countdown-message">
+          <p>✨ Tunggu sebentar ya sayang... ✨</p>
+          <p class="countdown-love">💕 17 Juni 2026 💕</p>
+        </div>
+
+        <div class="countdown-flowers">
+          <span>🌹</span>
+          <span>🌸</span>
+          <span>🌷</span>
+          <span>🌺</span>
+          <span>🌻</span>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TOMBOL AKSES CEPAT (RAHASIA) -->
+        <!-- ============================================ -->
+        <div class="early-access">
+          <button
+            id="early-access-btn"
+            class="early-access-btn"
+            onclick="forceOpenWebsite()"
+          >
+            <i class="fas fa-key"></i> Akses Cepat
+          </button>
+          <p class="early-access-hint">
+            * Klik untuk preview website (hanya untuk mas)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 2. SURPRISE POPUP (Surat Cinta) -->
+    <!-- ============================================ -->
+    <div id="love-letter-modal" class="modal hidden">
+      <div class="modal-content letter-content">
+        <button class="close-modal" onclick="closeLoveLetter()">&times;</button>
+        <div class="letter-paper">
+          <div class="letter-header">
+            <span class="letter-date">17 Juni 2026</span>
+            <h1 class="letter-title">💌 Untuk Hijriani</h1>
+          </div>
+          <div class="letter-body">
+            <p class="greeting">Sayangku Hijriani Fadhila Ningrum,</p>
+            <p>6 bulan terasa seperti 6 detik bersamamu...</p>
+            <p>
+              Dari 17 Desember 2025 hingga hari ini, setiap hari bersamamu
+              adalah hadiah terindah.
+            </p>
+            <p>
+              Terima kasih untuk semua tawa, pelukan, dan momen-momen yang kita
+              bagi bersama, Maafin Mas ya kemarin udah buat sayang marah mas
+              beneran ga ada selingkuh, mas sayang nya cinta nya hanya di kamu I
+              LOVE YOU SAYANG, semoga kita bisa sampe nikah aaaminnn...
+            </p>
+            <p class="love-signature">I Love You, selalu ❤️</p>
+            <p class="signature">- Fadlan Fiqri Fauzan</p>
+          </div>
+          <div class="letter-footer">
+            <span class="heart-emoji">❤️</span>
+            <span class="flower-emoji">🌹</span>
+            <span class="heart-emoji">❤️</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 3. MAIN CONTENT -->
+    <!-- ============================================ -->
+    <div id="main-content" class="hidden">
+      <!-- ========================================= -->
+      <!-- NAVIGATION -->
+      <!-- ========================================= -->
+      <nav id="navbar">
+        <div class="nav-brand">
+          <span class="brand-heart">❤️</span>
+          <span class="brand-name">Fadlan & Hijriani</span>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-tab="galaxy">
+            <i class="fas fa-globe-asia"></i>
+            <span>Galeri</span>
+          </li>
+          <li class="nav-item" data-tab="music">
+            <i class="fas fa-music"></i>
+            <span>Musik</span>
+          </li>
+          <li class="nav-item" data-tab="photobooth">
+            <i class="fas fa-camera"></i>
+            <span>Photobooth</span>
+          </li>
+          <li class="nav-item" data-tab="timeline">
+            <i class="fas fa-clock"></i>
+            <span>Timeline</span>
+          </li>
+          <li class="nav-item" data-tab="letter">
+            <i class="fas fa-envelope"></i>
+            <span>Surat</span>
+          </li>
+        </ul>
+        <button class="nav-toggle" id="nav-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+
+      <!-- ========================================= -->
+      <!-- 3A. GALAXY 3D SECTION -->
+      <!-- ========================================= -->
+      <section id="galaxy-section" class="section active">
+        <div id="galaxy-container">
+          <div id="info-overlay">
+            <h1 class="galaxy-title">✨ 6 Bulan Bersama ✨</h1>
+            <p class="galaxy-subtitle">Klik foto untuk melihat lebih dekat</p>
+            <div class="countdown">
+              <span id="days-count">0</span> Hari bersama
+            </div>
+          </div>
+          <button id="toggle-rotation" class="control-btn">
+            <i class="fas fa-pause"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- 3B. MUSIC PLAYER SECTION -->
+      <!-- ========================================= -->
+      <section id="music-section" class="section">
+        <div class="music-container">
+          <div class="music-header">
+            <h2>🎵 Lagu Untukmu</h2>
+            <p>Pilih lagu yang menemani perjalanan kita</p>
+          </div>
+
+          <div class="music-player">
+            <div class="player-art">
+              <img
+                id="album-art"
+                src="assets/images/hijriani/cover.jpeg"
+                alt="Album Art"
+              />
+              <div class="visualizer" id="visualizer">
+                <span></span><span></span><span></span> <span></span
+                ><span></span><span></span> <span></span><span></span
+                ><span></span> <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="player-info">
+              <h3 id="song-title">Pilih Lagu</h3>
+              <p id="song-artist">Fadlan & Hijriani</p>
+            </div>
+
+            <div class="player-controls">
+              <button class="ctrl-btn" id="prev-btn">
+                <i class="fas fa-step-backward"></i>
+              </button>
+              <button class="ctrl-btn play-btn" id="play-btn">
+                <i class="fas fa-play"></i>
+              </button>
+              <button class="ctrl-btn" id="next-btn">
+                <i class="fas fa-step-forward"></i>
+              </button>
+            </div>
+
+            <div class="player-progress">
+              <span id="current-time">0:00</span>
+              <input type="range" id="progress-slider" value="0" max="100" />
+              <span id="total-time">0:00</span>
+            </div>
+
+            <div class="playlist">
+              <div class="playlist-item active" data-song="0">
+                <span class="play-icon"
+                  ><i class="fas fa-play-circle"></i
+                ></span>
+                <span class="song-name">Lagu Pertama Kita</span>
+              </div>
+              <div class="playlist-item" data-song="1">
+                <span class="play-icon"
+                  ><i class="fas fa-play-circle"></i
+                ></span>
+                <span class="song-name">Kenangan Terindah</span>
+              </div>
+              <div class="playlist-item" data-song="2">
+                <span class="play-icon"
+                  ><i class="fas fa-play-circle"></i
+                ></span>
+                <span class="song-name">Cinta Selamanya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- 3C. PHOTOBOOTH SECTION -->
+      <!-- ========================================= -->
+      <section id="photobooth-section" class="section">
+        <div class="photobooth-container">
+          <h2>📸 Photobooth Anniversary</h2>
+          <p>Foto 3 kali, hasilnya jadi satu photo strip aesthetic!</p>
+
+          <div class="photobooth-grid">
+            <!-- Camera Preview -->
+            <div class="camera-preview">
+              <video id="video" autoplay playsinline></video>
+              <canvas id="canvas"></canvas>
+              <div id="photo-result">
+                <img id="captured-photo" alt="Hasil Foto" />
+              </div>
+
+              <!-- Shot Counter -->
+              <div class="shot-counter" id="shot-counter">
+                📷 Shot <span class="shot-number" id="shot-number">1</span>/3
+              </div>
+
+              <!-- Shot Indicators -->
+              <div class="shot-indicators" id="shot-indicators"></div>
+
+              <!-- Guide -->
+              <div class="preview-guide">
+                <span class="guide-text">📷 Posisikan wajah di tengah</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="photobooth-controls">
+              <!-- Template Selector -->
+              <div class="control-group">
+                <label>🎨 Pilih Template</label>
+                <div class="template-selector">
+                  <button class="template-btn active" data-template="0">
+                    <span class="template-preview">
+                      <span></span><span></span><span></span>
+                    </span>
+                    <span class="template-label">Classic</span>
+                  </button>
+                  <button class="template-btn" data-template="1">
+                    <span class="template-preview">
+                      <span></span
+                      ><span style="background: rgba(255, 215, 0, 0.15)"></span
+                      ><span></span>
+                    </span>
+                    <span class="template-label">Modern</span>
+                  </button>
+                  <button class="template-btn" data-template="2">
+                    <span class="template-preview">
+                      <span
+                        style="background: rgba(255, 107, 157, 0.15)"
+                      ></span>
+                      <span
+                        style="background: rgba(255, 107, 157, 0.15)"
+                      ></span>
+                      <span
+                        style="background: rgba(255, 107, 157, 0.15)"
+                      ></span>
+                    </span>
+                    <span class="template-label">Romantic</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filter Selector -->
+              <div class="control-group">
+                <label>🌈 Filter</label>
+                <div class="filter-selector">
+                  <button class="filter-btn active" data-filter="none">
+                    Normal
+                  </button>
+                  <button class="filter-btn" data-filter="vintage">
+                    Vintage
+                  </button>
+                  <button class="filter-btn" data-filter="bw">B&W</button>
+                  <button class="filter-btn" data-filter="pastel">
+                    Pastel
+                  </button>
+                  <button class="filter-btn" data-filter="warm">Warm</button>
+                  <button class="filter-btn" data-filter="dreamy">
+                    Dreamy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-buttons">
+                <button id="capture-btn" class="action-btn primary">
+                  <i class="fas fa-camera"></i> Mulai Foto
+                </button>
+                <button
+                  id="retake-btn"
+                  class="action-btn secondary"
+                  style="display: none"
+                >
+                  <i class="fas fa-redo"></i> Ulangi
+                </button>
+                <button
+                  id="download-btn"
+                  class="action-btn success"
+                  style="display: none"
+                >
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+
+              <!-- Countdown -->
+              <div id="countdown-display">
+                <span id="countdown-number">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- 3D. TIMELINE SECTION - WITH PHOTOS -->
+      <!-- ========================================= -->
+      <section id="timeline-section" class="section">
+        <div class="timeline-container">
+          <h2>📅 Perjalanan Kita</h2>
+          <p>Setiap momen adalah kenangan indah yang abadi</p>
+
+          <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item active">
+              <div class="timeline-date">17 Des 2025</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img
+                    src="assets/images/timeline/photo1.jpeg"
+                    alt="Awal Cerita"
+                  />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">💕</span>
+                  </div>
+                </div>
+                <h4>💕 Awal Cerita</h4>
+                <p>
+                  Hari pertama kita bertemu dan memulai perjalanan indah ini
+                </p>
+                <span class="timeline-tag">Momen Spesial</span>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item">
+              <div class="timeline-date">17 Jan 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img src="assets/images/timeline/photo2.jpeg" alt="1 Bulan" />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">🌸</span>
+                  </div>
+                </div>
+                <h4>🌸 1 Bulan</h4>
+                <p>Secepat itukah? Rasanya baru kemarin kita bertemu</p>
+                <span class="timeline-tag">Bulan Pertama</span>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item">
+              <div class="timeline-date">14 Feb 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img
+                    src="assets/images/timeline/photo3.jpeg"
+                    alt="Valentine"
+                  />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">❤️</span>
+                  </div>
+                </div>
+                <h4>❤️ Valentine Pertama</h4>
+                <p>
+                  Valentine pertama kita bersama, penuh cinta dan kebahagiaan
+                </p>
+                <span class="timeline-tag">Cinta</span>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-item">
+              <div class="timeline-date">17 Mar 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img src="assets/images/timeline/photo4.jpeg" alt="3 Bulan" />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">🌷</span>
+                  </div>
+                </div>
+                <h4>🌷 3 Bulan</h4>
+                <p>Tiga bulan berlalu, tapi cinta kita semakin dalam</p>
+                <span class="timeline-tag">Tiga Bulan</span>
+              </div>
+            </div>
+
+            <!-- Timeline Item 5 -->
+            <div class="timeline-item">
+              <div class="timeline-date">17 Mei 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img src="assets/images/timeline/photo5.jpeg" alt="5 Bulan" />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">🌻</span>
+                  </div>
+                </div>
+                <h4>🌻 5 Bulan</h4>
+                <p>Semakin dekat dengan hari istimewa ini</p>
+                <span class="timeline-tag">Lima Bulan</span>
+              </div>
+            </div>
+
+            <!-- Timeline Item 6 - HIGHLIGHT -->
+            <div class="timeline-item highlight">
+              <div class="timeline-date">17 Jun 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-photo">
+                  <img src="assets/images/timeline/photo6.jpeg" alt="6 Bulan" />
+                  <div class="photo-overlay">
+                    <span class="photo-emoji">🎉</span>
+                  </div>
+                </div>
+                <h4>🎉 6 Bulan! HARI INI!</h4>
+                <p>Setengah tahun bersama. Terima kasih untuk segalanya ❤️</p>
+                <span class="timeline-tag highlight-tag">Hari Ini! ✨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- 3E. SURAT SECTION (Kedua) -->
+      <!-- ========================================= -->
+      <section id="letter-section" class="section">
+        <div class="letter-container">
+          <!-- Tombol Baca Surat -->
+          <button class="show-letter-btn" onclick="openLoveLetter()">
+            <i class="fas fa-envelope-open-text"></i>
+            Baca Surat Cinta
+          </button>
+
+          <!-- ========================================= -->
+          <!-- FORM BALAS SURAT DARI HIJRIANI -->
+          <!-- ========================================= -->
+          <div class="reply-section">
+            <h3>💌 Balas Surat untuk Fadlan</h3>
+            <p class="reply-subtitle">
+              Tuliskan perasaanmu, nanti akan terkirim otomatis ke WhatsApp
+              Fadlan ❤️
+            </p>
+
+            <form id="reply-form" onsubmit="sendReply(event)">
+              <div class="form-group">
+                <label for="reply-name">📝 Dari</label>
+                <input
+                  type="text"
+                  id="reply-name"
+                  value="Hijriani Fadhila Ningrum"
+                  readonly
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reply-message">💕 Pesan untuk Fadlan</label>
+                <textarea
+                  id="reply-message"
+                  rows="6"
+                  placeholder="Tulis surat balasan untuk Fadlan..."
+                ></textarea>
+                <div class="char-counter">
+                  <span id="char-count">0</span> / 1000 karakter
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>🎨 Tambahkan Emoji Perasaan</label>
+                <div class="emoji-picker">
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('❤️')"
+                  >
+                    ❤️
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('💕')"
+                  >
+                    💕
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('😊')"
+                  >
+                    😊
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('🥰')"
+                  >
+                    🥰
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('😘')"
+                  >
+                    😘
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('💗')"
+                  >
+                    💗
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('✨')"
+                  >
+                    ✨
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('🌹')"
+                  >
+                    🌹
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('💖')"
+                  >
+                    💖
+                  </button>
+                  <button
+                    type="button"
+                    class="emoji-btn"
+                    onclick="addEmoji('🌸')"
+                  >
+                    🌸
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>📱 Kirim ke WhatsApp</label>
+                <div class="whatsapp-preview">
+                  <i class="fab fa-whatsapp"></i>
+                  <span>+62 853-6268-2021 (Fadlan)</span>
+                </div>
+              </div>
+
+              <button type="submit" class="send-reply-btn" id="send-reply-btn">
+                <i class="fab fa-whatsapp"></i> Kirim Surat via WhatsApp
+              </button>
+
+              <div id="reply-status" class="reply-status hidden">
+                <span class="status-icon">✅</span>
+                <span class="status-text">Surat terkirim! ❤️</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quote -->
+          <div class="quote-container">
+            <blockquote>
+              "Cinta sejati bukan tentang seberapa lama bersama, tapi tentang
+              seberapa dalam kita merasakan setiap momennya."
+            </blockquote>
+            <cite>- Fadlan & Hijriani ❤️</cite>
+          </div>
+
+          <!-- Floating Hearts -->
+          <div class="floating-hearts">
+            <span>❤️</span>
+            <span>💕</span>
+            <span>💗</span>
+            <span>❤️</span>
+            <span>💖</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================ -->
+    <script src="js/main.js"></script>
+    <script src="js/galaxy.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/photobooth.js"></script>
+    <script src="js/timeline.js"></script>
+  </body>
+</html>
